@@ -141,26 +141,142 @@ function __injectIsolationCss(){
     "  html body.db-on.db-p-patients #apxM,",
     "  html body.db-on.db-p-doctors #apxM{display:block!important;z-index:45!important;}",
     "",
-    "  /* === FIX 1: SIDEBAR ALWAYS VISIBLE ON DESKTOP / TABLET / 1600px PC VIEW === */",
+    "  /* === FIX 1: PERSISTENT DESKTOP SIDEBAR + MINIMIZE/EXPAND + SETTINGS HIDE/SHOW === */",
+    "  /* Toggle button near top of #dbSide (accessible in both expanded & minimized modes) */",
+    "  #dbSide #arpanSideToggleBtn{",
+    "    position:absolute;top:10px;right:10px;z-index:12;",
+    "    width:36px;height:36px;min-width:36px;min-height:36px;padding:0;",
+    "    display:inline-flex;align-items:center;justify-content:center;",
+    "    border-radius:10px;cursor:pointer;",
+    "    border:1.5px solid rgba(126,200,247,.72);",
+    "    background:linear-gradient(180deg,rgba(42,126,196,.85),rgba(13,60,114,.92));",
+    "    color:#eef8ff;box-shadow:0 4px 12px rgba(2,20,44,.42);",
+    "    transition:background .15s,transform .15s,border-color .15s;",
+    "  }",
+    "  #dbSide #arpanSideToggleBtn:hover{background:linear-gradient(180deg,#3a95df,#155b9f);border-color:#9fe0ff;}",
+    "  #dbSide #arpanSideToggleBtn:focus-visible{outline:2px solid #9fe0ff;outline-offset:2px;}",
+    "  #dbSide #arpanSideToggleBtn svg{width:20px;height:20px;display:block;}",
+    "  /* Floating tooltip for minimized icon-only sidebar (rendered on body so never clipped) */",
+    "  #arpanSideTip{",
+    "    position:fixed;z-index:200090;pointer-events:none;opacity:0;",
+    "    padding:7px 12px;border-radius:9px;white-space:nowrap;",
+    "    background:linear-gradient(180deg,#0f4678,#072d5a);color:#fff;",
+    "    border:1.5px solid #62c6f2;box-shadow:0 8px 22px rgba(3,20,44,.45);",
+    "    font:600 13px/1.15 Inter,Roboto,\"Segoe UI\",Arial,sans-serif;",
+    "    transform:translateY(-50%) translateX(-4px);transition:opacity .12s ease,transform .12s ease;",
+    "  }",
+    "  #arpanSideTip.show{opacity:1;transform:translateY(-50%) translateX(0);}",
+    "  /* Discreet restore bar ONLY shown when user explicitly chose Hide Sidebar in Settings */",
+    "  #arpanHiddenSideRestoreBtn{",
+    "    display:none;position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));",
+    "    z-index:100045;align-items:center;gap:6px;",
+    "    padding:4px;border-radius:999px;",
+    "    background:rgba(11,53,96,.92);border:1.5px solid rgba(126,200,247,.7);",
+    "    box-shadow:0 6px 20px rgba(3,20,46,.42);backdrop-filter:blur(4px);",
+    "  }",
+    "  #arpanHiddenSideRestoreBtn button{",
+    "    border:0;border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer;",
+    "    font:600 12px/1 Inter,Roboto,\"Segoe UI\",Arial,sans-serif;",
+    "    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;",
+    "  }",
+    "  #arpanHiddenSideRestoreBtn .rs-show{background:linear-gradient(180deg,#2d88d6,#135291);color:#fff;}",
+    "  #arpanHiddenSideRestoreBtn .rs-show:hover{background:linear-gradient(180deg,#3a98e6,#1861a8);}",
+    "  #arpanHiddenSideRestoreBtn .rs-set{background:transparent;color:#dff2ff;padding:0 10px;}",
+    "  #arpanHiddenSideRestoreBtn .rs-set:hover{background:rgba(126,200,247,.22);}",
+    "  html body.db-on.apl-side-hidden #arpanHiddenSideRestoreBtn{display:inline-flex!important;}",
+    "  /* Desktop & Tablet (>=700px): persistent sidebar unless explicitly hidden in Settings */",
     "  @media(min-width:700px){",
-    "    html body.db-on #dbSide,",
-    "    html body.db-on.db-p-dashboard #dbSide,",
-    "    html body.db-on.apl-focus #dbSide{",
+    "    html body.db-on:not(.apl-side-hidden) #dbSide,",
+    "    html body.db-on.db-p-dashboard:not(.apl-side-hidden) #dbSide{",
     "      display:flex!important;visibility:visible!important;opacity:1!important;",
     "      transform:none!important;position:fixed!important;",
     "      left:calc(var(--u,.621px)*12)!important;",
     "      top:calc(var(--u,.621px)*4)!important;",
     "      bottom:calc(var(--u,.621px)*14)!important;",
     "      width:calc(var(--u,.621px)*363)!important;",
-    "      z-index:100030!important;",
-    "      pointer-events:auto!important;",
+    "      z-index:100030!important;pointer-events:auto!important;",
+    "      transition:width .22s ease,padding .22s ease,left .22s ease!important;",
     "    }",
     "    html body.db-on #sideMenuBtn{display:none!important;}",
+    "    /* Minimized icon-only mode (separate from Hide Sidebar!) */",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide{",
+    "      left:8px!important;top:6px!important;bottom:10px!important;",
+    "      width:74px!important;min-width:74px!important;max-width:74px!important;",
+    "      padding:54px 6px 10px!important;border-radius:20px!important;",
+    "      align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide #arpanSideToggleBtn{",
+    "      top:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .brand{padding:0 0 10px!important;margin:0!important;width:100%!important;}",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .brand img{width:44px!important;height:44px!important;}",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .brand b,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .brand small,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv .tx,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv .chev,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.grp-h,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me .lbl,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me span:not(.av),",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me small,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me b{display:none!important;}",
+    "    /* Keep ALL submenu navigation icons visible & clickable in minimized mode */",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .subgrp,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .subgrp.closed{",
+    "      display:flex!important;flex-direction:column!important;align-items:center!important;",
+    "      width:100%!important;gap:3px!important;padding:3px 0!important;margin:2px 0!important;",
+    "      border-top:1px solid rgba(126,200,247,.18)!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv{",
+    "      width:52px!important;height:40px!important;min-height:40px!important;",
+    "      padding:0!important;margin:1px auto!important;",
+    "      justify-content:center!important;align-items:center!important;",
+    "      border-radius:12px!important;flex:none!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv .ic,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.dash .ic,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.newcase .ic,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.sub .ic,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.setg .ic{",
+    "      width:28px!important;height:28px!important;margin:0!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv .ic svg,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.dash .ic svg,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.newcase .ic svg,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.sub .ic svg,",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .nv.setg .ic svg{",
+    "      width:24px!important;height:24px!important;margin:auto!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me-wrap{width:100%!important;padding-top:8px!important;margin-top:auto!important;}",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me{",
+    "      width:52px!important;height:52px!important;padding:0!important;margin:0 auto!important;",
+    "      border-radius:16px!important;justify-content:center!important;align-items:center!important;",
+    "    }",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me .av{width:38px!important;height:38px!important;}",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden) #dbSide .me .av i{width:10px!important;height:10px!important;border-width:2px!important;}",
+    "    /* Workspace expansion when sidebar is minimized */",
+    "    html body.db-on.arpan-side-mini:not(.apl-side-hidden):not(.db-p-dashboard){padding-left:88px!important;}",
+    "    html body.db-on.db-p-dashboard.arpan-side-mini:not(.apl-side-hidden) #dbDash{",
+    "      margin-left:88px!important;width:calc(100% - 88px)!important;overflow:hidden!important;",
+    "    }",
+    "    html body.db-on.db-p-dashboard.arpan-side-mini:not(.apl-side-hidden) #dbDash .im{",
+    "      width:117.233%!important;margin-left:-17.233%!important;",
+    "    }",
+    "    html body.db-on.db-p-dashboard.arpan-side-mini:not(.apl-side-hidden) #dbDash .im::after{display:none!important;}",
+    "    /* Hide Sidebar (only when explicitly chosen in Settings) */",
+    "    html body.db-on.apl-side-hidden #dbSide,",
+    "    html body.db-on.apl-side-hidden #dbScrim,",
+    "    html body.db-on.apl-side-hidden #dbBurger,",
+    "    html body.db-on.apl-side-hidden #apxBurger,",
+    "    html body.db-on.apl-side-hidden #sideMenuBtn{display:none!important;visibility:hidden!important;pointer-events:none!important;}",
+    "    html body.db-on.apl-side-hidden{padding-left:0!important;--dsb:0px!important;}",
+    "    html body.db-on.db-p-dashboard.apl-side-hidden #dbDash{margin-left:0!important;width:100%!important;overflow:hidden!important;}",
+    "    html body.db-on.db-p-dashboard.apl-side-hidden #dbDash .im{width:117.233%!important;margin-left:-17.233%!important;}",
+    "    html body.db-on.db-p-dashboard.apl-side-hidden #dbDash .im::after{display:none!important;}",
     "  }",
-    "  /* Mobile narrow viewport (<700px): working sidebar toggle button even on Dashboard */",
+    "  /* Mobile narrow viewport (<700px): working drawer toggle unless explicitly hidden in Settings */",
     "  @media(max-width:699px){",
-    "    html body.db-on #sideMenuBtn,",
-    "    html body.db-on.db-p-dashboard #sideMenuBtn{",
+    "    html body.db-on:not(.apl-side-hidden) #sideMenuBtn,",
+    "    html body.db-on.db-p-dashboard:not(.apl-side-hidden) #sideMenuBtn{",
     "      display:flex!important;align-items:center!important;justify-content:center!important;",
     "      position:fixed!important;left:12px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;",
     "      width:52px!important;height:52px!important;border-radius:50%!important;",
@@ -168,9 +284,8 @@ function __injectIsolationCss(){
     "      background:linear-gradient(180deg,#257bc4,#0c3c72)!important;color:#fff!important;",
     "      border:2px solid #7ec8f7!important;box-shadow:0 6px 20px rgba(4,24,56,.45)!important;",
     "    }",
-    "    html body.db-on #dbSide,",
-    "    html body.db-on.db-p-dashboard #dbSide,",
-    "    html body.db-on.apl-focus #dbSide{",
+    "    html body.db-on:not(.apl-side-hidden) #dbSide,",
+    "    html body.db-on.db-p-dashboard:not(.apl-side-hidden) #dbSide{",
     "      display:flex!important;visibility:visible!important;opacity:1!important;",
     "      position:fixed!important;left:0!important;top:0!important;bottom:0!important;",
     "      width:min(300px,84vw)!important;max-width:84vw!important;",
@@ -178,13 +293,18 @@ function __injectIsolationCss(){
     "      z-index:100050!important;--u:.78px!important;",
     "      border-radius:0 22px 22px 0!important;",
     "    }",
-    "    html body.db-on.db-open #dbSide,",
-    "    html body.db-on.db-open.db-p-dashboard #dbSide{",
+    "    html body.db-on.db-open:not(.apl-side-hidden) #dbSide,",
+    "    html body.db-on.db-open.db-p-dashboard:not(.apl-side-hidden) #dbSide{",
     "      display:flex!important;visibility:visible!important;opacity:1!important;",
     "      transform:translateX(0)!important;",
     "    }",
-    "    html body.db-on.db-open #dbScrim{display:block!important;z-index:100045!important;}",
+    "    html body.db-on.db-open:not(.apl-side-hidden) #dbScrim{display:block!important;z-index:100045!important;}",
+    "    html body.db-on #dbSide #arpanSideToggleBtn{display:none!important;}",
+    "    html body.db-on.apl-side-hidden #dbSide,",
+    "    html body.db-on.apl-side-hidden #sideMenuBtn,",
+    "    html body.db-on.apl-side-hidden #dbScrim{display:none!important;visibility:hidden!important;}",
     "  }",
+    "  @media print{#arpanSideToggleBtn,#arpanSideTip,#arpanHiddenSideRestoreBtn{display:none!important;}}",
     "",
     "  /* === FIX 2: CALCULATOR POPUP ABOVE EVERYTHING, CENTERED, UNCLIPPED, RESPONSIVE === */",
     "  html body #calcFloat:not(.open){display:none!important;}",
@@ -504,28 +624,189 @@ function __wireCalcEnhancements(){
   }
 }
 
+function __arpanReadWsMode(){
+  try{return localStorage.getItem("apl-ws-mode")==="without"?"without":"with";}catch(e){return "with";}
+}
+function __arpanReadSideMini(){
+  try{return localStorage.getItem("arpan-side-minimized")==="1";}catch(e){return false;}
+}
+var __arpanTipEl=null;
+function __arpanEnsureTip(){
+  if(__arpanTipEl&&document.body&&document.body.contains(__arpanTipEl))return __arpanTipEl;
+  __arpanTipEl=document.getElementById("arpanSideTip");
+  if(!__arpanTipEl&&document.body){
+    __arpanTipEl=document.createElement("div");
+    __arpanTipEl.id="arpanSideTip";
+    __arpanTipEl.setAttribute("role","tooltip");
+    document.body.appendChild(__arpanTipEl);
+  }
+  return __arpanTipEl;
+}
+function __arpanShowTip(target,text){
+  if(!document.body||!document.body.classList.contains("arpan-side-mini")||document.body.classList.contains("apl-side-hidden")||!text)return;
+  if((window.innerWidth||1600)<700)return;
+  var tip=__arpanEnsureTip();if(!tip)return;
+  var rect=target.getBoundingClientRect();
+  tip.textContent=text;
+  tip.style.left=Math.round(rect.right+12)+"px";
+  tip.style.top=Math.round(rect.top+rect.height/2)+"px";
+  tip.classList.add("show");
+}
+function __arpanHideTip(){
+  var tip=document.getElementById("arpanSideTip");
+  if(tip)tip.classList.remove("show");
+}
+function __arpanUpdateToggleIcon(btn,mini){
+  if(!btn)return;
+  var label=mini?"Expand sidebar":"Minimize sidebar";
+  btn.setAttribute("aria-label",label);
+  btn.setAttribute("aria-expanded",mini?"false":"true");
+  btn.setAttribute("title",label);
+  btn.innerHTML=mini
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/><polyline points="13 9 16 12 13 15"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/><polyline points="16 9 13 12 16 15"/></svg>';
+}
+function __arpanLabelSidebarItems(side){
+  if(!side)return;
+  var items=side.querySelectorAll("button.nv, button#dbMe");
+  for(var i=0;i<items.length;i++){
+    var el=items[i];
+    if(el.id==="arpanSideToggleBtn")continue;
+    if(el.classList.contains("grp-h"))continue;
+    var label="";
+    var tx=el.querySelector(".tx");
+    if(tx&&tx.textContent)label=tx.textContent.replace(/\s+/g," ").trim();
+    else if(el.id==="dbMe")label="Account & Quick Menu";
+    if(!label)label=(el.getAttribute("aria-label")||el.getAttribute("title")||"").trim();
+    if(label){
+      el.setAttribute("data-tip",label);
+      el.setAttribute("title",label);
+      if(!el.getAttribute("aria-label"))el.setAttribute("aria-label",label);
+    }
+    if(!el.__arpanTipWired){
+      el.__arpanTipWired=true;
+      (function(node){
+        node.addEventListener("mouseenter",function(){__arpanShowTip(node,node.getAttribute("data-tip")||"");});
+        node.addEventListener("focus",function(){__arpanShowTip(node,node.getAttribute("data-tip")||"");});
+        node.addEventListener("mouseleave",__arpanHideTip);
+        node.addEventListener("blur",__arpanHideTip);
+        node.addEventListener("click",__arpanHideTip);
+      })(el);
+    }
+  }
+}
+function __arpanSyncRestoreBar(){
+  if(!document.body)return;
+  var bar=document.getElementById("arpanHiddenSideRestoreBtn");
+  if(!bar){
+    bar=document.createElement("div");
+    bar.id="arpanHiddenSideRestoreBtn";
+    var showBtn=document.createElement("button");
+    showBtn.type="button";
+    showBtn.className="rs-show";
+    showBtn.textContent="☰ Show Sidebar";
+    showBtn.setAttribute("aria-label","Show sidebar");
+    showBtn.onclick=function(){
+      if(typeof window.__arpanSetSidebarVisibility==="function")window.__arpanSetSidebarVisibility("with");
+      else{try{localStorage.setItem("apl-ws-mode","with");}catch(e){}__ensureSidebarUnit();}
+    };
+    var setBtn=document.createElement("button");
+    setBtn.type="button";
+    setBtn.className="rs-set";
+    setBtn.textContent="⚙ Settings";
+    setBtn.setAttribute("aria-label","Open Settings");
+    setBtn.onclick=function(){
+      var sb=document.querySelector('#dbSide [data-go="settings"]');
+      if(sb)sb.click();
+      else if(typeof window.arpanGo==="function")window.arpanGo("settings");
+    };
+    bar.appendChild(showBtn);
+    bar.appendChild(setBtn);
+    document.body.appendChild(bar);
+  }
+}
+function __arpanMountSidebarToggle(side){
+  if(!side)return;
+  var btn=document.getElementById("arpanSideToggleBtn");
+  if(!btn){
+    btn=document.createElement("button");
+    btn.type="button";
+    btn.id="arpanSideToggleBtn";
+    btn.addEventListener("click",function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      __arpanHideTip();
+      window.__arpanSetSidebarMinimized(!__arpanReadSideMini());
+    });
+    btn.addEventListener("mouseenter",function(){__arpanShowTip(btn,__arpanReadSideMini()?"Expand sidebar":"Minimize sidebar");});
+    btn.addEventListener("mouseleave",__arpanHideTip);
+    btn.addEventListener("blur",__arpanHideTip);
+    side.insertBefore(btn,side.firstChild);
+  }
+  __arpanUpdateToggleIcon(btn,__arpanReadSideMini());
+}
+window.__arpanSetSidebarMinimized=function(mini){
+  var val=mini?"1":"0";
+  try{localStorage.setItem("arpan-side-minimized",val);}catch(e){}
+  __arpanHideTip();
+  __ensureSidebarUnit();
+  setTimeout(function(){try{window.dispatchEvent(new Event("resize"));}catch(e){}},40);
+  setTimeout(function(){try{window.dispatchEvent(new Event("resize"));}catch(e){}},260);
+};
+window.__arpanSetSidebarVisibility=function(mode){
+  var next=mode==="without"?"without":"with";
+  try{localStorage.setItem("apl-ws-mode",next);}catch(e){}
+  __arpanHideTip();
+  var radios=document.querySelectorAll('#aplWsMode input[name="aplWs"]');
+  for(var i=0;i<radios.length;i++){radios[i].checked=(radios[i].value===next);}
+  __ensureSidebarUnit();
+  setTimeout(function(){try{window.dispatchEvent(new Event("resize"));}catch(e){}},40);
+  setTimeout(function(){try{window.dispatchEvent(new Event("resize"));}catch(e){}},260);
+};
 function __ensureSidebarUnit(){
   try{
     var r=document.documentElement;
     var w=r.clientWidth||window.innerWidth||1600;
+    var mode=__arpanReadWsMode();
+    var hidden=(mode==="without");
+    var mini=(!hidden)&&__arpanReadSideMini()&&(w>=700);
     if(w>=700){
       var u=Math.min(1.5,Math.max(0.6,w/2576));
       r.style.setProperty("--u",u+"px");
+      if(hidden)r.style.setProperty("--dsb","0px");
+      else if(mini)r.style.setProperty("--dsb","90px");
+      else r.style.setProperty("--dsb",(u*387)+"px");
+    }else{
+      r.style.setProperty("--dsb","0px");
     }
     if(document.body){
-      if(document.body.classList.contains("apl-focus"))document.body.classList.remove("apl-focus");
+      document.body.classList.toggle("apl-side-hidden",hidden);
+      document.body.classList.toggle("apl-focus",hidden);
+      document.body.classList.toggle("arpan-side-mini",mini);
+      if(hidden){
+        document.body.classList.remove("db-open");
+        __arpanHideTip();
+      }
       var side=document.getElementById("dbSide");
-      if(side&&w>=700){
-        side.style.removeProperty("display");
-        side.style.removeProperty("visibility");
-        side.style.removeProperty("transform");
+      if(side){
+        if(!hidden&&w>=700){
+          side.style.removeProperty("display");
+          side.style.removeProperty("visibility");
+          side.style.removeProperty("transform");
+        }
+        __arpanMountSidebarToggle(side);
+        __arpanLabelSidebarItems(side);
+      }
+      __arpanSyncRestoreBar();
+      __arpanEnsureTip();
+      var radios=document.querySelectorAll('#aplWsMode input[name="aplWs"]');
+      for(var i=0;i<radios.length;i++){
+        if(radios[i].checked!==(radios[i].value===mode))radios[i].checked=(radios[i].value===mode);
       }
     }
   }catch(e){}
 }
-
 function __dedupeSingletons(){
-  ["dbSide","dbDash","apxS","apxR","apxG","apxPV","apxK","apxPN","apxM","apxSC","apxHS","arpanBilling","calcFloat","arpanStdCalcOverlay"].forEach(function(id){
+  ["dbSide","dbDash","apxS","apxR","apxG","apxPV","apxK","apxPN","apxM","apxSC","apxHS","arpanBilling","calcFloat","arpanStdCalcOverlay","arpanSideToggleBtn","arpanSideTip","arpanHiddenSideRestoreBtn"].forEach(function(id){
     var list=document.querySelectorAll("[id=\""+id+"\"]");
     for(var i=1;i<list.length;i++){try{list[i].remove();}catch(e){}}
   });
@@ -11580,47 +11861,7 @@ body.apl-focus #dbSide,body.apl-focus #apxBurger,body.apl-focus #dbBurger{displa
 #aplWsMode label{display:block;padding:6px 0;cursor:pointer}
 #aplWsMode input{width:auto;margin-right:8px}
 </style>
-<script id="apl-v36-js">
-(()=>{
-const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-let mode=get('apl-ws-mode')||'with';
-function apply(){
-  const c=document.body.className,on=mode==='without'&&(/\bdb-p-(?!dashboard\b)/.test(c)||!!document.querySelector('#arpanBilling.open,#apxSC.open,#apxHS.open'));
-  if(on!==document.body.classList.contains('apl-focus')){document.body.classList.toggle('apl-focus',on);setTimeout(()=>dispatchEvent(new Event('resize')),60);
-    if(on)setTimeout(()=>{scrollTo(0,0);document.querySelectorAll('#apxK,#apxK div').forEach(e=>{if(e.scrollTop)e.scrollTop=0})},700)}
-}
-new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});
-function list(btn){
-  if($('aplAdmList')){$('aplAdmList').remove();return}
-  const cur=get('arpan-admin-account-id')||'';let all=[];
-  try{all=(JSON.parse(get('arpan-admin-accounts')||'[]')||[]).map(a=>a.id)}catch(e){}
-  if(cur&&!all.includes(cur))all.unshift(cur);
-  const m=document.createElement('div');m.id='aplAdmList';
-  const row=t=>{const d=document.createElement('div');d.textContent=t;m.append(d)};
-  row('Admin list ('+all.length+')');
-  all.forEach(id=>row(id===cur?'🟢 '+id+' (Active)':'👤 '+id));
-  if(!all.length)row('No admin account saved. Add one in Settings → Lab Accounts.');
-  const r=btn.getBoundingClientRect();document.body.append(m);
-  m.style.top=r.bottom+6+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('#apxAdmin,.hit[title="Admin"]');
-  if(b){e.preventDefault();e.stopImmediatePropagation();b.blur();list(b);return}
-  if($('aplAdmList')&&!e.target.closest('#aplAdmList'))$('aplAdmList').remove();
-},true);
-function setting(){
-  const host=document.querySelector('#mainSettings>div');
-  if(!host)return setTimeout(setting,500);
-  if($('aplWsMode'))return;
-  const f=document.createElement('details');f.id='aplWsMode';
-  f.innerHTML='<summary>🖥️ Workspace display</summary><div style="padding:8px"><label><input type="radio" name="aplWs" value="with">With sidebar workspace</label><label><input type="radio" name="aplWs" value="without">Without sidebar workspace (full screen, ✕ returns to Dashboard)</label></div>';
-  host.prepend(f);
-  f.querySelector('[value="'+mode+'"]').checked=true;
-  f.addEventListener('change',e=>{e.stopPropagation();mode=e.target.value;try{localStorage.setItem('apl-ws-mode',mode)}catch(x){}apply();if(mode==='without'){const d=document.querySelector('#dbSide [data-go="dashboard"]');if(d)d.click()}});
-}
-setting();apply();
-})();
-</script>
+<script id="apl-v36-js">(()=>{const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};let mode=get('apl-ws-mode')==='without'?'without':'with';function apply(){mode=get('apl-ws-mode')==='without'?'without':'with';const hidden=(mode==='without');if(hidden!==document.body.classList.contains('apl-side-hidden')||hidden!==document.body.classList.contains('apl-focus')){document.body.classList.toggle('apl-side-hidden',hidden);document.body.classList.toggle('apl-focus',hidden);setTimeout(()=>dispatchEvent(new Event('resize')),60);setTimeout(()=>dispatchEvent(new Event('resize')),260);}const r=document.querySelectorAll('#aplWsMode input[name="aplWs"]');for(let i=0;i<r.length;i++)r[i].checked=(r[i].value===mode);}window.addEventListener('storage',e=>{if(e.key==='apl-ws-mode'){mode=e.newValue==='without'?'without':'with';apply();}else if(e.key==='arpan-side-minimized'&&typeof window.__arpanSetSidebarMinimized==='function'){window.__arpanSetSidebarMinimized(e.newValue==='1');}});function list(btn){if($('aplAdmList')){$('aplAdmList').remove();return}const cur=get('arpan-admin-account-id')||'';let all=[];try{all=(JSON.parse(get('arpan-admin-accounts')||'[]')||[]).map(a=>a.id)}catch(e){}if(cur&&!all.includes(cur))all.unshift(cur);const m=document.createElement('div');m.id='aplAdmList';const row=t=>{const d=document.createElement('div');d.textContent=t;m.append(d)};row('Admin list ('+all.length+')');all.forEach(id=>row(id===cur?'🟢 '+id+' (Active)':'👤 '+id));if(!all.length)row('No admin account saved. Add one in Settings → Lab Accounts.');const r=btn.getBoundingClientRect();document.body.append(m);m.style.top=r.bottom+6+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';}document.addEventListener('click',e=>{const b=e.target.closest('#apxAdmin,.hit[title="Admin"]');if(b){e.preventDefault();e.stopImmediatePropagation();b.blur();list(b);return}if($('aplAdmList')&&!e.target.closest('#aplAdmList'))$('aplAdmList').remove();},true);function setting(){const host=document.querySelector('#mainSettings>div');if(!host)return setTimeout(setting,500);if($('aplWsMode'))return;const f=document.createElement('details');f.id='aplWsMode';f.open=true;f.innerHTML='<summary>🖥️ Sidebar Visibility (Desktop Workspace)</summary><div style="padding:10px 12px"><label><input type="radio" name="aplWs" value="with"><b>Show Sidebar</b> — Keep full persistent sidebar visible (default)</label><label><input type="radio" name="aplWs" value="without"><b>Hide Sidebar</b> — Without sidebar workspace (full screen)</label><div style="margin-top:8px;font-size:12px;opacity:.8">Tip: Use the minimize/expand button near the top of the sidebar for compact icon-only mode without hiding it.</div></div>';host.prepend(f);const sel=f.querySelector('[value="'+mode+'"]');if(sel)sel.checked=true;f.addEventListener('change',e=>{e.stopPropagation();mode=e.target.value==='without'?'without':'with';try{localStorage.setItem('apl-ws-mode',mode)}catch(x){}if(typeof window.__arpanSetSidebarVisibility==='function')window.__arpanSetSidebarVisibility(mode);else apply();});}setting();apply();})();</script>
 <script id="v38-billing-wsearch">
 (function(){
 const SEL='.v23P [data-r="open"],#v63List [data-o],#v63WeekBody [data-wa="o"],#hl [data-o],[data-mg="open"]';

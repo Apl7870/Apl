@@ -1,9 +1,13 @@
 # Netlify deployment configuration for the ARPAN PATHO LAB web workspace.
-# Packages the standalone HTML app directly from app/src/main/assets/arpan_lab.html
-# without modifying or interfering with the Android build.
+# Packages the standalone HTML app from app/src/main/assets/arpan_lab.html
+# without modifying the Android project or GitHub Actions APK workflow.
+#
+# Optional Supabase cloud sync (set in Netlify Site configuration -> Environment variables):
+#   SUPABASE_URL=https://<your-project-id>.supabase.co
+#   SUPABASE_PUBLISHABLE_KEY=<your-supabase-publishable-key>
 
 [build]
-  command = "mkdir -p netlify-dist && cp app/src/main/assets/arpan_lab.html netlify-dist/index.html"
+  command = "node netlify/build.mjs"
   publish = "netlify-dist"
 
 [build.environment]
@@ -36,3 +40,8 @@
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/supabase-config.js"
+  [headers.values]
+    Cache-Control = "no-store"

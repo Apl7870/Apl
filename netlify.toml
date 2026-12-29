@@ -1,0 +1,34 @@
+# Netlify deployment configuration for the ARPAN PATHO LAB web workspace.
+# Packages the standalone HTML app directly from app/src/main/assets/arpan_lab.html
+# without modifying or interfering with the Android build.
+
+[build]
+  command = "mkdir -p netlify-dist && cp app/src/main/assets/arpan_lab.html netlify-dist/index.html"
+  publish = "netlify-dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Serve the workspace for all routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Safe baseline HTTP headers (compatible with inline scripts, data:/blob: URLs, and PDF/QR CDNs)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"

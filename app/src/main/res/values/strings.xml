@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arpan Patho Lab</string>
+    <string name="lab_brand_upper">ARPAN PATHO LAB</string>
+    <string name="lab_tagline_default">Precision Diagnostic &amp; Clinical Pathology Centre</string>
+    <string name="offline_ready_badge">100% Offline Ready</string>
+    <string name="master_lock_title">Security Gate</string>
+    <string name="master_lock_subtitle">Enter the owner master password to unlock initial setup and access.</string>
+    <string name="action_unlock">Unlock Application</string>
+    <string name="action_lock_app">Lock Application</string>
+    <string name="action_logout">Logout</string>
+    <string name="error_master_invalid">Incorrect master password. Please try again.</string>
+    <string name="local_storage_notice">All patient records, reports, bills, and accounts are stored locally on this device in an offline SQLite database. Data does not automatically sync across devices — use Export Backup regularly.</string>
+</resources>

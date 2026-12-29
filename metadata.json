@@ -1,0 +1,6 @@
+{
+  "name": "Arpan Patho Lab",
+  "description": "Offline-first clinical pathology laboratory management app with master password gate, multi-admin and staff role-based accounts, patient registry, report templates, PDF/print export, billing, calculators, and local backup/restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

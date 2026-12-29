@@ -8,6 +8,10 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # The publishable key is public by design and is not used by this web page (only by
+  # the Android build). Its name appears throughout the source, so scanning for it
+  # fails the build when the variable holds a placeholder. Other secrets are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_PUBLISHABLE_KEY"
 
 # Serve the workspace for all routes
 [[redirects]]
